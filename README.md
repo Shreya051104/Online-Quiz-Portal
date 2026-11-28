@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Online Quiz Portal
 
 A beginner-friendly Flask and SQLite quiz portal for students and teachers. Students can attempt each multiple-choice quiz once; answers are scored automatically using +4 for correct, -1 for wrong, and 0 for unanswered, with a final score floor of zero. Teachers can review all students and quiz results.
@@ -50,3 +51,7 @@ Passwords are hashed with Werkzeug. Forms use a session CSRF token, login sessio
 ```powershell
 python -m unittest discover -s tests -v
 ```
+=======
+# Online-Quiz-Portal
+Online MCQ Quiz Portal using Python, Flask and SQLite
+>>>>>>> 4df5641dd97bc6fd54b9b779fee58541c6cc74c4
