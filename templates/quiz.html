@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<section class="quiz-header">
+  <a class="back-link" href="{{ url_for('student_dashboard') }}">← Back to dashboard</a>
+  <span class="eyebrow">YOUR QUIZ</span>
+  <h1>{{ quiz.title }}</h1>
+  <p class="muted">{{ quiz.description }}</p>
+  <div class="quiz-meta"><span>{{ questions|length }} questions</span><span>{{ questions|length * 4 }} total marks</span><span>+4 correct · −1 wrong · 0 unanswered</span></div>
+</section>
+<form method="post" class="quiz-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  {% for question in questions %}
+  <article class="question-card">
+    <div class="question-number">QUESTION {{ loop.index }}</div>
+    <h2>{{ question.question_text }}</h2>
+    <div class="option-grid">
+      {% for letter, option in [('A', question.option_a), ('B', question.option_b), ('C', question.option_c), ('D', question.option_d)] %}
+      <label class="option">
+        <input type="radio" name="question_{{ question.id }}" value="{{ letter }}">
+        <span class="option-letter">{{ letter }}</span><span>{{ option }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+  <div class="submit-row"><span class="muted">You may leave some questions unanswered. Answer at least one.</span><button class="button button-primary" type="submit">Submit quiz <span aria-hidden="true">→</span></button></div>
+</form>
+{% endblock %}

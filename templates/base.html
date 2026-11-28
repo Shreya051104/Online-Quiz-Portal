@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25334b">
+  <title>{% block title %}Quiz Portal{% endblock %} · Northstar Learning</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='3') }}">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">
+      <span class="brand-mark">N</span><span>Northstar <small>Learning</small></span>
+    </a>
+    {% if session.get('user_id') %}
+    <div class="nav-links">
+      {% if session.get('role') == 'student' %}
+      <a href="{{ url_for('student_dashboard') }}">Overview</a>
+      <a href="{{ url_for('student_dashboard', _anchor='quiz-catalog') }}">Quizzes</a>
+      <a href="{{ url_for('student_dashboard', _anchor='attempt-history') }}">My results</a>
+      {% else %}
+      <a href="{{ url_for('teacher_dashboard') }}">Overview</a>
+      <a href="{{ url_for('teacher_dashboard', _anchor='teacher-quizzes') }}">Quizzes</a>
+      <a href="{{ url_for('teacher_dashboard', _anchor='teacher-results') }}">Class report</a>
+      {% endif %}
+    </div>
+    <div class="nav-user">
+      <span class="user-avatar" aria-hidden="true">{{ session.get('username')[0]|upper }}</span>
+      <span class="user-label">{{ session.get('username') }} <span class="role-tag">{{ session.get('role')|title }}</span></span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="button button-outline button-small" type="submit">Sign out</button>
+      </form>
+    </div>
+    {% endif %}
+  </nav>
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">Northstar Learning · Learn. Practice. Grow.</footer>
+</body>
+</html>

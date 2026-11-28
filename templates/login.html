@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+{% if logged_out %}
+<div class="flash flash-success" role="status">You have been logged out.</div>
+{% endif %}
+<section class="login-layout">
+  <div class="login-copy">
+    <span class="eyebrow">KNOWLEDGE IN ACTION</span>
+    <h1>Small steps.<br><span>Big progress.</span></h1>
+    <p>Practice what you know, track your progress, and keep building confidence with every quiz.</p>
+    <div class="login-features">
+      <span><span class="feature-check">✓</span> Learn at your pace</span>
+      <span><span class="feature-check">✓</span> Instant quiz results</span>
+    </div>
+    <div class="login-note"><span class="note-icon">✦</span> A focused space for better learning.</div>
+  </div>
+  <div class="login-card">
+    <div class="card-icon">↗</div>
+    <h2>Welcome back</h2>
+    <p class="muted">Sign in to your learning account</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" maxlength="80" placeholder="Enter your username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+      <button class="button button-primary button-wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="login-help">Student or teacher? Use the account provided by your institute.</p>
+  </div>
+</section>
+{% endblock %}

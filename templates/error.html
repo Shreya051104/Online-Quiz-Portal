@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block content %}
+<section class="error-card">
+  <span class="eyebrow">{{ code }} · SOMETHING WENT WRONG</span>
+  <h1>{{ message }}</h1>
+  <p class="muted">You can return to your dashboard or sign in again.</p>
+  <a class="button button-primary" href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}">Continue</a>
+</section>
+{% endblock %}

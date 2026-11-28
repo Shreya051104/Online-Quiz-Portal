@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Quiz result{% endblock %}
+{% block content %}
+<section class="result-wrap">
+  <a class="back-link" href="{{ url_for('student_dashboard') if session.get('role') == 'student' else url_for('teacher_dashboard') }}">← Back to dashboard</a>
+  <div class="result-card">
+    <div class="result-icon">✓</div>
+    <span class="eyebrow">QUIZ COMPLETE</span>
+    <h1>{{ attempt.quiz_title }}</h1>
+    <p class="muted">Your answers have been checked automatically.</p>
+    <div class="score-highlight"><strong>{{ attempt.score }}</strong><span> / {{ (attempt.correct_count + attempt.wrong_count + attempt.unanswered_count) * 4 }} marks</span></div>
+    <div class="result-grade"><span>Grade</span><strong class="grade grade-{{ attempt.grade|lower }}">{{ attempt.grade }}</strong><span class="result-percent">{{ "%.1f"|format(attempt.percentage) }}%</span></div>
+    <div class="result-breakdown">
+      <div><span class="breakdown-dot dot-correct"></span><span>Correct</span><strong>{{ attempt.correct_count }}</strong></div>
+      <div><span class="breakdown-dot dot-wrong"></span><span>Wrong</span><strong>{{ attempt.wrong_count }}</strong></div>
+      <div><span class="breakdown-dot dot-unanswered"></span><span>Unanswered</span><strong>{{ attempt.unanswered_count }}</strong></div>
+    </div>
+    <p class="result-date">Submitted {{ attempt.attempted_at }}</p>
+    <a class="button button-primary button-wide" href="{{ url_for('student_dashboard') if session.get('role') == 'student' else url_for('teacher_dashboard') }}">Return to dashboard</a>
+  </div>
+</section>
+{% endblock %}

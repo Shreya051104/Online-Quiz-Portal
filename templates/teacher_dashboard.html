@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Teacher dashboard{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><span class="eyebrow">TEACHER SPACE</span><h1>Class overview</h1><p class="muted">Review learners, quizzes, and submitted results in one place.</p></div>
+  <div class="welcome-symbol">◎</div>
+</section>
+<section class="stat-grid">
+  <article class="stat-card"><span class="stat-icon" aria-hidden="true">♙</span><span class="stat-label">Registered students</span><strong>{{ students|length }}</strong><span class="stat-caption">Learners in the portal</span></article>
+  <article class="stat-card"><span class="stat-icon" aria-hidden="true">▤</span><span class="stat-label">Available quizzes</span><strong>{{ quizzes|length }}</strong><span class="stat-caption">Published assessments</span></article>
+  <article class="stat-card"><span class="stat-icon" aria-hidden="true">◉</span><span class="stat-label">Result records</span><strong>{{ report_rows|selectattr('score', 'ne', none)|list|length }}</strong><span class="stat-caption">Submitted quiz attempts</span></article>
+</section>
+<section class="panel" id="teacher-results">
+  <div class="section-heading"><div><span class="eyebrow">LEARNER RESULTS</span><h2>Student quiz report</h2></div></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Percentage</th><th>Grade</th><th>Status / date</th></tr></thead>
+    <tbody>{% for row in report_rows %}
+      <tr><td>{{ row.username }}</td><td>{{ row.title }}</td>
+      {% if row.score is not none %}
+        <td>{{ row.score }}</td><td>{{ "%.1f"|format(row.percentage) }}%</td><td><span class="grade grade-{{ row.grade|lower }}">{{ row.grade }}</span></td><td><span class="badge badge-ready">Submitted</span><span class="table-subtitle">{{ row.attempted_at }}</span></td>
+      {% else %}
+        <td>—</td><td>—</td><td>—</td><td><span class="badge badge-muted">Not Attempted</span></td>
+      {% endif %}
+      </tr>
+    {% else %}<tr><td colspan="6" class="empty-state">No student or quiz records to display.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+<section class="panel" id="teacher-quizzes">
+  <div class="section-heading"><div><span class="eyebrow">ASSESSMENTS</span><h2>Available quizzes</h2></div></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Quiz title</th><th>Description</th><th>Questions</th><th>Total marks</th></tr></thead>
+    <tbody>{% for quiz in quizzes %}<tr><td><strong>{{ quiz.title }}</strong></td><td>{{ quiz.description }}</td><td>{{ quiz.question_count }}</td><td>{{ quiz.question_count * 4 }}</td></tr>{% else %}<tr><td colspan="4" class="empty-state">No quizzes found.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

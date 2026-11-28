@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+quiz.db
+instance/
+.pytest_cache/
