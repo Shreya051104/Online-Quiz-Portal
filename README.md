@@ -1,35 +1,67 @@
 # Online Quiz Portal
 
-A beginner-friendly Flask and SQLite quiz portal for students and teachers. Students can attempt each multiple-choice quiz once; answers are scored automatically using +4 for correct, -1 for wrong, and 0 for unanswered, with a final score floor of zero. Teachers can review all students and quiz results.
+A Flask and SQLite web application for students and teachers. Students can attempt each multiple-choice quiz once, receive automatic scoring, and review their results. Teachers can review student attempts and quiz results.
 
-## Architecture
+## Features
 
-- `app.py`: Flask application factory, authentication, role-protected routes, quiz submission, and grading.
-- `database.py` and `schema.sql`: SQLite access, schema creation, foreign keys, and repeatable demo seed data.
-- `templates/`: separate Jinja pages for login, student/teacher dashboards, quiz, results, and errors.
-- `static/css/style.css`: responsive interface styles.
-- `tests/test_app.py`: focused integration tests using temporary SQLite databases.
+- Student and teacher roles with separate dashboards.
+- Multiple-choice quizzes with one attempt per student per quiz.
+- Automatic scoring: **+4** for a correct answer, **−1** for a wrong answer, and **0** for an unanswered question; final scores have a floor of zero.
+- Teacher view of students, quizzes, and results.
+- Account lockout after three consecutive incorrect password attempts.
+- Password hashing, session handling, CSRF protection, and role-protected routes.
+- SQLite storage with foreign-key constraints and repeatable demo seed data.
 
-## Database design
+## Technology stack
 
-`users` stores a unique username, Werkzeug password hash, role, failed-login count, and lock state. `quizzes` has many `questions`. Each student's `attempts` row records the score, percentage, grade, answer counts, and timestamp. A unique constraint on `(student_id, quiz_id)` prevents a second submission. `answers` stores each selected option and references its attempt and question. SQLite foreign keys and checks guard relationships and valid values. Correct answers are not included in the question data sent to student templates.
+- Python 3.10+
+- Flask 3.1
+- SQLite
+- Jinja2 templates
+- HTML, CSS, and JavaScript
+- Werkzeug security utilities
 
-## Setup on Windows
+## Repository structure
 
-Python 3.10+ is recommended. Flask is the only external runtime dependency; SQLite and Werkzeug are included/installed with Flask.
+- `app.py` — Flask application, authentication, role-protected routes, quiz submission, and grading.
+- `database.py` and `schema.sql` — SQLite access and database schema.
+- `init_db.py` — explicit database initialization and demo seed setup.
+- `templates/` — login, dashboards, quiz, results, and error pages.
+- `static/css/style.css` — responsive interface styles.
+- `tests/test_app.py` — integration tests using temporary SQLite databases.
 
-```powershell
-cd online_quiz_portal
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python init_db.py
-python app.py
-```
+## Run locally on Windows
 
-Open `http://127.0.0.1:5000`.
+1. Clone the repository:
 
-The app also initializes/seeds the default database when run directly. `python init_db.py` is useful for a separate, explicit setup step. Demo data is inserted only when its matching user or quiz is absent.
+   ```powershell
+   git clone https://github.com/Shreya051104/flask-online-quiz-portal.git
+   cd flask-online-quiz-portal
+   ```
+
+2. Create and activate a virtual environment:
+
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+3. Install dependencies:
+
+   ```powershell
+   python -m pip install -r requirements.txt
+   ```
+
+4. Initialize the database and start the app:
+
+   ```powershell
+   python init_db.py
+   python app.py
+   ```
+
+5. Open [http://127.0.0.1:5000](http://127.0.0.1:5000).
+
+The application also initializes and seeds its default database when run directly. Running `python init_db.py` first is an explicit setup option.
 
 ## Demo accounts
 
@@ -39,14 +71,33 @@ The app also initializes/seeds the default database when run directly. `python i
 | Student | `student2` | `Student@123` |
 | Teacher | `teacher1` | `Teacher@123` |
 
-Three consecutive wrong passwords lock that existing account; the lock state is persisted in SQLite. For a local demonstration, clear `failed_attempts` and `is_locked` in the `users` table to unlock it. Do not use demo credentials in production.
+These credentials are for local demonstration only. Do not use them in a deployed application.
 
-## Security and production notes
-
-Passwords are hashed with Werkzeug. Forms use a session CSRF token, login sessions are cleared on login/logout, role checks protect routes, and submissions are rechecked inside a SQLite write transaction. Set a random `SECRET_KEY` environment variable before deployment; set `COOKIE_SECURE=true` when serving exclusively over HTTPS. The built-in Flask development server is for local demonstration only.
+Three consecutive incorrect passwords lock an existing account. For a local demo reset, clear `failed_attempts` and `is_locked` in the `users` table.
 
 ## Tests
+
+Run the integration tests with:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+## Security and production notes
+
+- Passwords are hashed using Werkzeug.
+- Forms use a session CSRF token.
+- Login sessions are cleared on login and logout.
+- Role checks protect application routes.
+- Quiz submissions are rechecked inside a SQLite write transaction.
+- Set a strong, random `SECRET_KEY` environment variable before deployment.
+- Set `COOKIE_SECURE=true` when serving exclusively over HTTPS.
+- The built-in Flask development server is intended for local demonstration, not production hosting.
+
+## Author
+
+**Shreya Tripathi**
+
+- [GitHub](https://github.com/Shreya051104)
+- [LinkedIn](https://www.linkedin.com/in/shreya-tripathi-570468358)
+- [Portfolio](https://shreya-tripathi.vercel.app)
